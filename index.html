@@ -2,22 +2,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keerthana TT | Portfolio</title>
+<title>Keerthana T T | Portfolio</title>
 <style>
   :root { color-scheme: light; --bg:#f3f7f6; --surface:#ffffff; --text:#17252a; --muted:#52666d; --accent:#0f6b6b; --on-accent:#ffffff; --line:#cfe0dd; }
   @media (prefers-color-scheme: dark) {
     :root { color-scheme: dark; --bg:#101a1c; --surface:#18272a; --text:#e8f1f0; --muted:#a9bfc0; --accent:#6fd0c4; --on-accent:#08201e; --line:#2c4246; }
   }
+  :root[data-theme="light"] { color-scheme: light; --bg:#f3f7f6; --surface:#ffffff; --text:#17252a; --muted:#52666d; --accent:#0f6b6b; --on-accent:#ffffff; --line:#cfe0dd; }
+  :root[data-theme="dark"] { color-scheme: dark; --bg:#101a1c; --surface:#18272a; --text:#e8f1f0; --muted:#a9bfc0; --accent:#6fd0c4; --on-accent:#08201e; --line:#2c4246; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { font-family:'Segoe UI', Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
   nav { background:var(--surface); border-bottom:1px solid var(--line); padding:12px; text-align:center; position:sticky; top:0; }
   nav a { display:inline-block; margin:0 8px; color:var(--text); text-decoration:none; }
+  #theme { margin-left:8px; padding:4px 12px; cursor:pointer; }
   header { background:var(--accent); color:var(--on-accent); padding:64px 20px; }
   header div, main, footer div { max-width:760px; margin:auto; }
   h1 { font-family:Georgia, serif; font-size:2.6rem; line-height:1.2; }
   main { padding:0 20px 40px; }
-  section { padding-top:44px; scroll-margin-top:60px; }
+  section { padding-top:44px; scroll-margin-top:90px; }
   h2 { font-family:Georgia, serif; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:18px; }
   h3 { font-size:1.05rem; }
   .item { background:var(--surface); border-left:4px solid var(--accent); padding:14px 18px; margin-bottom:12px; }
@@ -36,19 +39,20 @@
   <a href="#experience">Simulations</a>
   <a href="#courses">Courses</a>
   <a href="#education">Education</a>
+  <button id="theme">Light / Dark</button>
 </nav>
 
 <header>
   <div>
     <h1>Keerthana T T</h1>
-    <p>Third-year Computer Science student interested in technology roles beyond programming</p>
+    <p>Computer Science student interested in technology roles beyond programming</p>
   </div>
 </header>
 
 <main>
   <section id="about">
     <h2>About me</h2>
-    <p>I'm a third-year Computer Science student exploring technology roles beyond programming. I'm keen to understand how software helps people, and I'm building practical skills through courses, workshops and job simulations.</p>
+    <p>I'm a Computer Science student exploring technology roles beyond programming. I'm keen to understand how software helps people, and I'm building practical skills through courses, workshops and job simulations.</p>
   </section>
 
   <section id="skills">
@@ -81,6 +85,7 @@
   <section id="courses">
     <h2>Courses and workshops</h2>
     <ul>
+      <li>One-day workshop, QSpiders/JSpiders Software Testing and Development Institute, Noida (September 2026)</li>
       <li>Introduction to Modern AI, Cisco Networking Academy (December 2026)</li>
       <li>Demystifying Data Science using Python, one-day workshop, CETPA (September 2026)</li>
       <li>UI/UX Design Workshop, AARAMBH 3.0 (January 2026)</li>
@@ -94,9 +99,9 @@
   <section id="education">
     <h2>Education</h2>
     <div class="item">
-      <h3>Computer Science and Engineering</h3>
+      <h3>B.Tech, Computer Science and Engineering</h3>
       <p>College of Engineering, Karunagappally</p>
-      <p class="date">Third year</p>
+      <p class="date">Expected graduation: [YEAR]</p>
     </div>
   </section>
 </main>
@@ -104,11 +109,20 @@
 <footer>
   <div>
     <h3>Contact</h3>
-    <a href="mailto:keerthanatt208@gmail.com">Email</a>
+    <a href="mailto: keerthanatt208@gmail.com">Email</a>
     <a href="https://www.linkedin.com/in/keerthana-tt">LinkedIn</a>
     <a href="https://github.com/ttkeerthana">GitHub</a>
   </div>
 </footer>
 
+<script>
+  const root = document.documentElement;
+  document.getElementById('theme').onclick = () => {
+    const dark = root.dataset.theme
+      ? root.dataset.theme === 'dark'
+      : getComputedStyle(root).colorScheme === 'dark';
+    root.dataset.theme = dark ? 'light' : 'dark';
+  };
+</script>
 </body>
 </html>
