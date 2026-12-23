@@ -2,22 +2,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keerthana | Portfolio</title>
+<title>Keerthana TT | Portfolio</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f7fb; color: #222; line-height: 1.6; }
-  nav { background: #111827; padding: 15px; text-align: center; position: sticky; top: 0; }
-  nav a { color: white; text-decoration: none; margin: 0 10px; }
-  header { background: linear-gradient(135deg, #4f46e5, #9333ea); color: white; text-align: center; padding: 70px 20px; }
-  header h1 { font-size: 2.6rem; }
-  .btn { display: inline-block; margin-top: 20px; padding: 10px 24px; background: white; color: #4f46e5; border-radius: 25px; text-decoration: none; font-weight: bold; }
-  section { max-width: 800px; margin: auto; padding: 35px 20px 0; }
-  h2 { color: #4f46e5; margin-bottom: 12px; }
-  .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 15px; }
-  .tag { display: inline-block; background: #eef2ff; color: #4338ca; padding: 6px 14px; border-radius: 20px; margin: 4px; }
-  footer { text-align: center; padding: 30px; margin-top: 40px; background: #111827; color: white; }
-  footer a { color: #a5b4fc; margin: 0 8px; }
+  :root { color-scheme: light; --bg:#f3f7f6; --surface:#ffffff; --text:#17252a; --muted:#52666d; --accent:#0f6b6b; --on-accent:#ffffff; --line:#cfe0dd; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg:#101a1c; --surface:#18272a; --text:#e8f1f0; --muted:#a9bfc0; --accent:#6fd0c4; --on-accent:#08201e; --line:#2c4246; }
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Segoe UI', Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  nav { background:var(--surface); border-bottom:1px solid var(--line); padding:12px; text-align:center; position:sticky; top:0; }
+  nav a { display:inline-block; margin:0 8px; color:var(--text); text-decoration:none; }
+  header { background:var(--accent); color:var(--on-accent); padding:64px 20px; }
+  header div, main, footer div { max-width:760px; margin:auto; }
+  h1 { font-family:Georgia, serif; font-size:2.6rem; line-height:1.2; }
+  main { padding:0 20px 40px; }
+  section { padding-top:44px; scroll-margin-top:60px; }
+  h2 { font-family:Georgia, serif; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:18px; }
+  h3 { font-size:1.05rem; }
+  .item { background:var(--surface); border-left:4px solid var(--accent); padding:14px 18px; margin-bottom:12px; }
+  .date { color:var(--muted); font-size:0.9rem; }
+  .tag { display:inline-block; border:1px solid var(--accent); border-radius:20px; padding:4px 14px; margin:4px 4px 4px 0; }
+  ul { padding-left:20px; }
+  footer { border-top:1px solid var(--line); padding:28px 20px; }
+  footer a { color:var(--accent); margin-right:16px; }
 </style>
 </head>
 <body>
@@ -25,49 +33,81 @@
 <nav>
   <a href="#about">About</a>
   <a href="#skills">Skills</a>
-  <a href="#projects">Projects</a>
+  <a href="#experience">Simulations</a>
+  <a href="#courses">Courses</a>
   <a href="#education">Education</a>
 </nav>
 
 <header>
-  <h1>Hi, I'm Keerthana</h1>
-  <p> Computer Science Student</p>
-  <a class="btn" href="#projects">View My Work</a>
+  <div>
+    <h1>Keerthana T T</h1>
+    <p>Third-year Computer Science student interested in technology roles beyond programming</p>
+  </div>
 </header>
 
-<section id="about">
-  <h2>About Me</h2>
-  <div class="card">I'm a third-year Computer Science student exploring technology roles beyond programming. I'm keen to understand how software helps people, and I'm building practical skills through hands-on projects.</div>
-</section>
+<main>
+  <section id="about">
+    <h2>About me</h2>
+    <p>I'm a third-year Computer Science student exploring technology roles beyond programming. I'm keen to understand how software helps people, and I'm building practical skills through courses, workshops and job simulations.</p>
+  </section>
 
-<section id="skills">
-  <h2>Currently Learning</h2>
-  <span class="tag">Python</span>
-  <span class="tag">Communication</span>
-  <span class="tag">Teamwork</span>
-</section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <span class="tag">AI tools and prompting</span>
+    <span class="tag">Data analysis basics</span>
+    <span class="tag">Phishing awareness</span>
+    <span class="tag">UI/UX basics</span>
+  </section>
 
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="card">
-    <h3>Personal Portfolio Website</h3>
-    <p>A responsive website built with HTML and CSS, hosted on GitHub Pages.</p>
-  </div>
-</section>
+  <section id="experience">
+    <h2>Job simulations (Forage)</h2>
+    <div class="item">
+      <h3>Tata: GenAI Powered Data Analytics</h3>
+      <p class="date">June 2026</p>
+      <p>Exploratory data analysis, risk profiling, AI-based prediction and business reporting.</p>
+    </div>
+    <div class="item">
+      <h3>Mastercard: Cybersecurity</h3>
+      <p class="date">June 2026</p>
+      <p>Designed a phishing email simulation and interpreted the results.</p>
+    </div>
+    <div class="item">
+      <h3>Deloitte: Cyber</h3>
+      <p class="date">June 2026</p>
+      <p>Practical tasks in cyber security.</p>
+    </div>
+  </section>
 
-<section id="education">
-  <h2>Education</h2>
-  <div class="card">
-    <h3>B.Tech / B.E. in CSE</h3>
-    <p> College of engineering Karunagappaly | Graduating 2028 | </p>
-  </div>
-</section>
+  <section id="courses">
+    <h2>Courses and workshops</h2>
+    <ul>
+      <li>Introduction to Modern AI, Cisco Networking Academy (December 2026)</li>
+      <li>Demystifying Data Science using Python, one-day workshop, CETPA (September 2026)</li>
+      <li>UI/UX Design Workshop, AARAMBH 3.0 (January 2026)</li>
+      <li>Hardware Workshop, AARAMBH 3.0 (January 2026)</li>
+      <li>Web3 Workshop, AARAMBH 3.0 (January 2026)</li>
+      <li>International Conclave on Generative AI and the Future of Education 3.0, in person (January 2026)</li>
+      <li>International Conclave on Generative AI and the Future of Education 2.0, online (December 2024)</li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="item">
+      <h3>Computer Science and Engineering</h3>
+      <p>College of Engineering, Karunagappally</p>
+      <p class="date">Third year</p>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <p>Get in touch</p>
-  <a href="mailto:keerthanatt208@gmail.com">Email</a>
-  <a href="https://github.com/ttkeerthana">GitHub</a>
-  <a href="https://www.linkedin.com/in/keerthana-tt">LinkedIn</a>
+  <div>
+    <h3>Contact</h3>
+    <a href="mailto:keerthanatt208@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/keerthana-tt">LinkedIn</a>
+    <a href="https://github.com/ttkeerthana">GitHub</a>
+  </div>
 </footer>
 
 </body>
